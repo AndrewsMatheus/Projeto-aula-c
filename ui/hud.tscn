@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dxpltf3qrhp86"]
+
+[ext_resource type="Script" uid="uid://cwctf6pqqi2ba" path="res://ui/hud.gd" id="1_rbyyf"]
+
+[sub_resource type="Theme" id="Theme_rbyyf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=992416438]
+script = ExtResource("1_rbyyf")
+
+[node name="Control" type="Control" parent="." unique_id=5606588]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HealthLabel" type="Label" parent="Control" unique_id=21769098]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme = SubResource("Theme_rbyyf")
+theme_override_font_sizes/font_size = 60

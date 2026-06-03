@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bw36gkdwm3mui"]
+
+[ext_resource type="Script" uid="uid://ckn6m8x7vwbd4" path="res://entities/enemy.gd" id="1_1gk1l"]
+[ext_resource type="Texture2D" uid="uid://dbtccg25ev6tc" path="res://entities/enemy/Owlet_Monster_Idle_4.png" id="2_5hr6r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmjwh"]
+atlas = ExtResource("2_5hr6r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u803h"]
+atlas = ExtResource("2_5hr6r")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs6md"]
+atlas = ExtResource("2_5hr6r")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e52v0"]
+atlas = ExtResource("2_5hr6r")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ygay8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmjwh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u803h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bs6md")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e52v0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smchy"]
+radius = 7.4000006
+height = 22.829266
+
+[node name="Enemy" type="StaticBody2D" unique_id=705446222]
+script = ExtResource("1_1gk1l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=342785691]
+position = Vector2(7.0001984, -18.392303)
+scale = Vector2(4.0000124, 3.975481)
+sprite_frames = SubResource("SpriteFrames_ygay8")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767851935]
+position = Vector2(-0.99980164, -1.3923187)
+scale = Vector2(4.0000124, 3.975481)
+shape = SubResource("CapsuleShape2D_smchy")
